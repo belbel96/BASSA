@@ -20,17 +20,6 @@ jobs:
           java-version: '17'
           cache: 'gradle'
 
-      - name: Grant execute permission to gradlew
-        run: chmod +x gradlew
-
-      - name: Assemble Debug APK
-      - name: Set up JDK
-        uses: actions/setup-java@v6
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-          cache: 'gradle'
-
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
@@ -38,7 +27,6 @@ jobs:
         run: chmod +x gradlew
 
       - name: Assemble Debug APK
-        run: ./gradlew assembleDebug
         run: ./gradlew assembleDebug
 
       - name: Upload Debug APK artifact
